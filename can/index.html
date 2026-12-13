@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN 기반 디지털 계기판 + 미니 EDR · 신유지 포트폴리오</title>
+<meta name="description" content="STM32F103 CAN 디지털 계기판 + 미니 EDR 프로젝트">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/detail.css?v=7">
+<script>if (window.top !== window.self) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<main>
+
+  <p class="back"><a href="../">← 프로젝트 목록</a></p>
+
+  <header>
+    <p class="when">2026.12</p>
+    <h1>CAN 기반 디지털 계기판 + 미니 EDR</h1>
+    <p class="one">CAN으로 받은 차량 데이터를 표시하고 경고등·통신 두절을 알리며, 모든 CAN 데이터를 SD카드에 기록하는 디지털 계기판</p>
+    <ul class="tags"><li class="tag" data-t="C">C</li><li class="tag" data-t="STM32">STM32</li><li class="tag" data-t="CAN">CAN</li><li class="tag" data-t="FreeRTOS">FreeRTOS</li></ul>
+  </header>
+
+  <video class="demo" src="../assets/video/can-cluster.mp4" controls muted playsinline preload="metadata"></video>
+
+  <h2>1. 프로젝트 개요</h2>
+  <dl class="spec">
+    <dt>프로젝트명</dt><dd>CAN 기반 디지털 계기판 + 미니 EDR</dd>
+    <dt>수행기간</dt><dd>2026.12.10 ~ 2026.12.14</dd>
+    <dt>담당역할</dt><dd>프로젝트 기획, 하드웨어 구성·배선(공동), 클러스터 펌웨어 구현: FreeRTOS(A), 슈퍼루프(B)·ISR 직결(C), SD 상시 기록(미니 EDR)</dd>
+    <dt>사용 기술</dt><dd>C, STM32F103RB(NUCLEO-F103RB × 3), bxCAN 500kbps, FreeRTOS, FatFs + SPI microSD, SPI OLED, ADC+DMA, SN65HVD230</dd>
+  </dl>
+
+  <h2>2. 결과</h2>
+  <ul>
+    <li>경고등 점등 지연(약 4,400회): SD·OLED 작업 중 도착한 경고에서 슈퍼루프 최대 5.20ms, RTOS 0.157ms</li>
+    <li>통신 두절 감지(약 1,900회): 누락 0, 설계 상한 60ms 안에서 감지</li>
+    <li>미니 EDR: 약 130만 개 레코드 동안 DROP·링버퍼 오버플로·SD 오류 0</li>
+  </ul>
+
+  <p class="back bottom"><a href="../">← 프로젝트 목록</a></p>
+</main>
+</body>
+</html>

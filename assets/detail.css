@@ -44,6 +44,8 @@ li ul { margin-top: 2px; }
 .tag[data-t="PWM"]          { background: #d4ecff; }
 .tag[data-t="I²C"]          { background: #fde3c4; }
 .tag[data-t="Jetson"]       { background: #e3f0c8; }
+.tag[data-t="CAN"] { background: #f7e0d0; }
+.tag[data-t="FreeRTOS"] { background: #d9f0e8; }
 
 .spec { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; font-size: 14.5px; }
 .spec dt { color: #777; font-weight: 600; }
